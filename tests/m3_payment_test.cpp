@@ -29,10 +29,10 @@ struct Env : ::testing::Test {
     ASSERT_TRUE(merchants.add({"m42", "Test shop", "", "", "", 290}));
     ASSERT_TRUE(merchants.add({"m7", "Other shop", "", "", "", 0}));
   }
-  Payment captured(std::int64_t cents) {
-    auto p = svc.create("m42", dollars(cents), "");
+  Payment captured(std::int64_t cents, std::string_view merchant = "m42") {
+    auto p = svc.create(merchant, dollars(cents), "");
     EXPECT_TRUE(p);
-    auto c = svc.capture("m42", p->id);
+    auto c = svc.capture(merchant, p->id);
     EXPECT_TRUE(c) << c.error().message;
     return *c;
   }
@@ -143,16 +143,18 @@ TEST_F(Env, VoidReleasesAnAuthorization) {
 }
 
 TEST_F(Env, PartialAndFullRefunds) {
-  auto p = captured(10000);
-  auto r1 = svc.refund("m42", p.id, dollars(4000));
+  // m7 pays no fee, so its balance covers a full refund.
+  auto p = captured(10000, "m7");
+  auto r1 = svc.refund("m7", p.id, dollars(4000));
   ASSERT_TRUE(r1) << r1.error().message;
   EXPECT_EQ(r1->status, Status::captured);
   EXPECT_EQ(r1->refunded.minor(), 4000);
-  EXPECT_TRUE(svc.refund("m42", p.id, dollars(6001)).error().is(Errc::invalid_amount));
-  auto r2 = svc.refund("m42", p.id, dollars(6000));
-  ASSERT_TRUE(r2);
+  EXPECT_TRUE(svc.refund("m7", p.id, dollars(6001)).error().is(Errc::invalid_amount));
+  auto r2 = svc.refund("m7", p.id, dollars(6000));
+  ASSERT_TRUE(r2) << r2.error().message;
   EXPECT_EQ(r2->status, Status::refunded);
-  EXPECT_TRUE(svc.refund("m42", p.id, dollars(1)).error().is(Errc::invalid_state));
+  EXPECT_EQ(balance(PaymentService::merchant_account("m7", usd())), 0);
+  EXPECT_TRUE(svc.refund("m7", p.id, dollars(1)).error().is(Errc::invalid_state));
 }
 
 TEST_F(Env, RefundNeedsTheMerchantsBalance) {
