@@ -6,7 +6,7 @@ where it bites.
 | Topic | Go | C++20 | Where |
 |---|---|---|---|
 | Errors | `(T, error)`, `errors.Is` | `Result<T>` with an `Errc` code (C++23: `std::expected`) | [1](01-money.md) |
-| Ignoring an error | A compile error only if the variable goes unused | `[[nodiscard]]` makes it a warning; `-Werror` makes it an error | [1](01-money.md) |
+| Ignoring an error | A compile error only if the variable goes unused | `[[nodiscard]]` makes it a warning, and `-Werror` makes it an error | [1](01-money.md) |
 | Signed overflow | Defined: wraps | Undefined behaviour: check before the operation | [1](01-money.md) |
 | Reader-writer lock | `sync.RWMutex` | `std::shared_mutex` | [2](02-ledger.md) |
 | Copying a lock | `go vet` warns | Doesn't compile | [2](02-ledger.md) |
@@ -24,12 +24,12 @@ where it bites.
 
 ## What C++ makes you decide that Go decides for you
 
-- **Who owns what, and for how long.** `PaymentService` holds references
-  to the ledger and its ports; `App` declares members in dependency order
-  so they're destroyed in reverse. In Go, the garbage collector keeps
+- **Who owns what, and for how long.** `PaymentService` holds references to
+  the ledger and its ports. `App` declares members in dependency order, so
+  C++ destroys them in reverse. In Go, the garbage collector keeps
   anything alive that something still points to.
-- **Which thread does what.** No runtime scheduler: every thread is
-  started, signalled and joined by hand, and shutdown order is code you
+- **Which thread does what.** There's no runtime scheduler. You start,
+  signal and join every thread by hand, and the shutdown order is code you
   write and test.
 - **What the compiler may assume.** Overflow, data races and dangling
   references are undefined behaviour: the program isn't just wrong, the
@@ -38,11 +38,11 @@ where it bites.
 
 ## What Go makes you give up that C++ keeps
 
-- **Control over layout and allocation.** `Amount` is 16 bytes on the
-  stack, always; the Go course spends a day on escape analysis to get the
-  same.
-- **Zero-cost abstractions you choose.** Templates (`Result<T>`) are
-  resolved at compile time; Go's generics use dictionaries in some cases.
-- **Deterministic destruction.** RAII releases locks, sockets and threads
-  at a known point; Go has `defer` within a function, and finalizers you
-  shouldn't rely on.
+- **Control over layout and allocation.** `Amount` is always 16 bytes on the
+  stack. The Go course spends a day on escape analysis to get the same.
+- **Zero-cost abstractions you choose.** The compiler resolves templates
+  (`Result<T>`) at compile time. Go's generics use dictionaries in some
+  cases.
+- **Deterministic destruction.** RAII releases locks, sockets and threads at
+  a known point. Go has `defer` within a function, and finalizers that you
+  must not rely on.

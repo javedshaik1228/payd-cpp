@@ -15,7 +15,7 @@ signed deliveries, retries with full jitter, and dead letters.
   message with a sequence number and a JSON payload
   (`{"id": "evt_1", "type": ..., "data": {payment}}`). `drain` hands
   pending messages to a callback in order and removes the ones it accepts,
-  stopping at the first refusal so nothing is skipped. It calls the
+  stopping at the first refusal so that it skips nothing. It calls the
   callback **without** holding the lock.
 - **`sign` and `verify`**: the `Payd-Signature` header is
   `t=<unix>,v1=<hex HMAC of "<unix>.<body>">`. `verify` parses it,
@@ -24,10 +24,10 @@ signed deliveries, retries with full jitter, and dead letters.
 - **`Dispatcher`** turns outbox messages into deliveries for merchants
   with a webhook URL. `deliver_due(now)` attempts every delivery that's
   due, outside the lock, with headers `Payd-Signature`, `Payd-Event` and
-  `Payd-Delivery` (the receiver's idempotency key). 2xx is done; 410 Gone
-  is permanent; anything else retries after a random wait in
-  `[0, min(max, base × 2^(n−1))]` (full jitter), until `max_attempts`,
-  then the delivery is dead-lettered.
+  `Payd-Delivery` (the receiver's idempotency key). A 2xx means done. A 410
+  Gone is permanent. Anything else retries after a random wait in `[0,
+  min(max, base × 2^(n−1))]` (full jitter). After `max_attempts`, the
+  dispatcher moves the delivery to the dead letters.
 - **`relay_once`** moves everything pending from the outbox into the
   dispatcher.
 
@@ -38,13 +38,14 @@ instant and deterministic.
 
 ## What the tests check
 
-- Signatures verify; a changed body, a wrong secret, an old timestamp and
-  a malformed header don't.
-- The outbox keeps order and stops at the first refusal; payloads are the
+- Correct signatures pass `verify`. A changed body, a wrong secret, an old
+  timestamp and a malformed header fail.
+- The outbox keeps order and stops at the first refusal. Payloads are the
   event as JSON.
-- Deliveries are signed so a merchant can verify them; merchants without a
-  URL get nothing; failures retry only when due, then dead-letter after
-  four attempts with the last error; 410 dead-letters at once.
+- The dispatcher signs each delivery, and the merchant's `verify` call
+  accepts it. Merchants without a URL get nothing. Failures retry only when
+  due, and go to the dead letters after four attempts, with the last error.
+  A 410 goes to the dead letters at once.
 - Backoff never exceeds its cap and uses the whole range.
 - From `create` and `capture` to two webhooks, in order, through the relay.
 
@@ -54,7 +55,7 @@ instant and deterministic.
 |---|---|---|
 | Outbox storage | A Postgres table in the payment's transaction | A `std::deque` in memory: the pattern, not the durability |
 | Random jitter | `math/rand/v2`, seeded per process | `std::mt19937_64` seeded in config, so tests reproduce |
-| Durations | `time.Duration`, one type | `std::chrono` durations of several types; conversions are explicit where they lose precision |
+| Durations | `time.Duration`, one type | `std::chrono` durations of several types. A conversion that loses precision must be explicit |
 | Callbacks | A `func(Message) error` | `std::function<bool(const OutboxMessage&)>` |
 
 Things to be able to explain afterwards:

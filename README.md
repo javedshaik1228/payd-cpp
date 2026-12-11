@@ -6,12 +6,12 @@
 [Go for C++ Engineers](https://github.com/javedshaik1228/go-for-cpp-engineers),
 built again in C++20. It's two things in one repository:
 
-- **A capstone you build**, in six milestones. Each milestone has tests
-  you copy into your own workspace and make pass, and a guide that says
-  what to build and what the tests check.
+- **A capstone you build**, in six milestones. Each milestone has tests that
+  you copy into your own workspace and make pass. Each also has a guide that
+  says what to build and what the tests check.
 - **A reference port.** The code in `include/` and `src/` is the finished
-  service, written to be read next to the Go version, package by package,
-  with the differences called out where they matter.
+  service. Read it next to the Go version, package by package: the guides
+  name the differences where they matter.
 
 ```text
 POST /v1/payments          {"amount": "25.00", "currency": "USD"}
@@ -47,8 +47,8 @@ differences the milestones run into.
 ## Build and run the reference
 
 You need CMake 3.25 or newer and a C++20 compiler: GCC 13+, Clang 17+,
-Apple Clang 15+ or Visual Studio 2022. Dependencies (GoogleTest,
-nlohmann/json, cpp-httplib) are downloaded by CMake at configure time.
+Apple Clang 15+ or Visual Studio 2022. CMake downloads the dependencies
+(GoogleTest, nlohmann/json, cpp-httplib) at configure time.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -80,10 +80,13 @@ docs/           the milestone guides
 
 ## CI
 
-Every push builds with GCC and Clang on Linux, Apple Clang on macOS and
-MSVC on Windows, all with warnings as errors; runs the tests under
-ThreadSanitizer and under AddressSanitizer with UndefinedBehaviorSanitizer;
-and builds each milestone on its own, the way a learner's workspace grows.
+Every push does three things:
+
+- It builds with GCC and Clang on Linux, Apple Clang on macOS and MSVC on
+  Windows, all with warnings as errors.
+- It runs the tests under ThreadSanitizer, and under AddressSanitizer with
+  UndefinedBehaviorSanitizer.
+- It builds each milestone on its own, the way a learner's workspace grows.
 
 ## Licence
 

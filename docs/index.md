@@ -8,8 +8,8 @@ built again in C++20. It's two things at once:
   into your own workspace and make pass, and a guide that says what to
   build and what the tests check.
 - **A reference port.** The code in `include/` and `src/` is the finished
-  service, written to be read next to the Go version, with the
-  differences called out where they matter.
+  service. Read it next to the Go version: the guides name the differences
+  where they matter.
 
 [Set up your workspace](workspace.md){ .md-button .md-button--primary }
 [Go and C++ side by side](go-vs-cpp.md){ .md-button }
@@ -43,9 +43,8 @@ GET  /v1/balance?currency=USD
 | 5 | [Outbox and webhooks](05-events.md) | The outbox, signed webhooks, retries with full jitter, dead letters |
 | 6 | [The service](06-service.md) | cpp-httplib server, a background worker, ordered shutdown, signals |
 
-Each milestone builds on the ones before it, and CI builds each one on its
-own, so a workspace that stops at milestone 3 is a working, tested
-library.
+Each milestone builds on the ones before it. CI builds each milestone on its
+own, so a workspace that stops at milestone 3 is a working, tested library.
 
 ## Build and run the reference
 
@@ -73,7 +72,8 @@ on GCC and Clang.
 
 ## Checked on every push
 
-GCC and Clang on Linux, Apple Clang on macOS and MSVC on Windows, all with
-warnings as errors; the tests under ThreadSanitizer, and under
-AddressSanitizer with UndefinedBehaviorSanitizer; and each milestone built
-and tested on its own.
+- GCC and Clang on Linux, Apple Clang on macOS and MSVC on Windows, all
+  with warnings as errors.
+- The tests under ThreadSanitizer, and under AddressSanitizer with
+  UndefinedBehaviorSanitizer.
+- Each milestone, built and tested on its own.

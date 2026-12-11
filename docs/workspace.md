@@ -1,16 +1,16 @@
 # Setting up your workspace
 
 You build `payd` in your own repository, milestone by milestone, against
-the tests in this one. The build files are shared: copy them once, then
-copy each milestone's tests as you start it.
+the tests in this one. Your workspace uses the same build files as this one.
+Copy them once, then copy each milestone's tests when you start it.
 
 ## What you need
 
 - **CMake 3.25+** and **Ninja** (optional, but faster).
-- **A C++20 compiler:** GCC 13 or newer, Clang 17 or newer, Apple Clang 15
-  or newer (Xcode 15), or Visual Studio 2022 with the C++ workload.
-- **Git.** Dependencies are downloaded by CMake on the first configure, so
-  that one needs network access.
+- **A C++20 compiler:** GCC 13+, Clang 17+, Apple Clang 15+ (Xcode 15), or
+  Visual Studio 2022 with the C++ workload.
+- **Git.** CMake downloads the dependencies on the first configure, so that
+  step needs network access.
 
 ## Create it
 
@@ -60,6 +60,6 @@ and reconfigure with the next number. From milestone 3 on, also copy
 - Build with `-DPAYD_SANITIZE=thread` once your concurrent code compiles,
   and with `address,undefined` before you call a milestone done. They're
   the C++ equivalent of `go test -race`, and they catch what tests don't.
-- Turn warnings into errors with `-DPAYD_WERROR=ON`; CI does.
+- Turn warnings into errors with `-DPAYD_WERROR=ON`. CI does this.
 - Stuck? The reference is in this repo. Read the header first: often the
   API is the hint you need.
