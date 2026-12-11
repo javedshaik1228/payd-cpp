@@ -1,0 +1,82 @@
+name: CI
+
+# Every compiler payd-cpp promises to build on, warnings as errors; the
+# sanitizers on Linux; and each milestone built and tested on its own, the
+# way a learner's workspace grows.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Linux GCC", os: ubuntu-latest, cc: gcc, cxx: g++ }
+          - { name: "Linux Clang", os: ubuntu-latest, cc: clang, cxx: clang++ }
+          - { name: "macOS Apple Clang", os: macos-latest, cc: clang, cxx: clang++ }
+          - { name: "Windows MSVC", os: windows-latest }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            cmake -S . -B build -DPAYD_WERROR=ON
+          else
+            CC=${{ matrix.cc }} CXX=${{ matrix.cxx }} cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DPAYD_WERROR=ON
+          fi
+
+      - name: Build
+        run: cmake --build build --config Debug --parallel 4
+
+      - name: Test
+        run: ctest --test-dir build -C Debug --output-on-failure --timeout 120
+
+  sanitizers:
+    name: Linux Clang ${{ matrix.sanitizer }}
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: ["thread", "address,undefined"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: CC=clang CXX=clang++ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DPAYD_WERROR=ON -DPAYD_SANITIZE=${{ matrix.sanitizer }}
+      - name: Build
+        run: cmake --build build --parallel 4
+      - name: Test
+        env:
+          TSAN_OPTIONS: halt_on_error=1 second_deadlock_stack=1
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: ctest --test-dir build --output-on-failure --timeout 300
+
+  milestones:
+    name: Milestone ${{ matrix.milestone }} on its own
+    strategy:
+      fail-fast: false
+      matrix:
+        milestone: [1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure, build and test
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DPAYD_WERROR=ON -DPAYD_MILESTONE=${{ matrix.milestone }}
+          cmake --build build --parallel 4
+          ctest --test-dir build --output-on-failure --timeout 120
