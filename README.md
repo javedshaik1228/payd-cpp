@@ -1,5 +1,7 @@
 # payd-cpp
 
+**Site: [javedshaik1228.github.io/payd-cpp](https://javedshaik1228.github.io/payd-cpp/)**
+
 `payd`, the payments and double-entry ledger service from
 [Go for C++ Engineers](https://github.com/javedshaik1228/go-for-cpp-engineers),
 built again in C++20. It's two things in one repository:

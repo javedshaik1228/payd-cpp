@@ -20,7 +20,7 @@ where it bites.
 | Signals | `signal.NotifyContext` | A handler that may only set a `sig_atomic_t` | [6](06-service.md) |
 | Race detection | `go test -race` | ThreadSanitizer (`-DPAYD_SANITIZE=thread`) | [workspace](workspace.md) |
 | Memory errors | Bounds checks, GC | AddressSanitizer and UndefinedBehaviorSanitizer | [workspace](workspace.md) |
-| Dependencies | `go.mod`, the module proxy | CMake `FetchContent`, pinned release archives | [README](../README.md) |
+| Dependencies | `go.mod`, the module proxy | CMake `FetchContent`, pinned release archives | [Home](index.md) |
 
 ## What C++ makes you decide that Go decides for you
 

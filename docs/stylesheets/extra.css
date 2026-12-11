@@ -1,0 +1,539 @@
+/* Site-wide styles. Colors come from theme variables so both schemes work. */
+
+/* ---- Theme: "tutorial" ---------------------------------------------------
+ * Layout in the style of classic tutorial sites: a white top bar, a dark strip
+ * of section tabs, a full-height grey sidebar, green buttons and accents,
+ * grey "example" frames around code with a green left edge, red inline code.
+ * Text greens are darkened so links and button labels meet 4.5:1 contrast.
+ */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* the one easing curve */
+  --t-green: #04aa6d;        /* borders and decoration */
+  --t-green-text: #04855a;   /* links and button fills (4.6:1 on white) */
+  --t-green-dark: #036b48;
+}
+
+[data-md-color-scheme="default"] {
+  --t-bar: #2a2b2f;
+  --t-bar-fg: #ffffff;
+  --t-bar-hover: #000000;
+  --t-bar-active-bg: #e7e9eb;
+  --t-bar-active-fg: #000000;
+  --t-side-bg: #e7e9eb;
+  --t-side-hover: #cfd2d5;
+  --t-side-active: #c4c7cb;
+  --t-side-fg: #000000;
+  --t-frame: #e7e9eb;
+  --t-rule: #dddddd;
+  --t-inline-code: #c0143c;
+  --t-inline-code-bg: #f3f3f3;
+  --t-btn2-border: #000000;
+  --t-btn2-hover: #e7e9eb;
+
+  --t-c-warning: #f44336;  --t-c-warning-bg: #ffdddd;
+  --t-c-info: #3c3d42;     --t-c-info-bg: #f1f1f1;
+  --t-c-tip: #ff9800;      --t-c-tip-bg: #fff4e5;
+  --t-c-success: #04aa6d;  --t-c-success-bg: #ddffdd;
+  --t-c-example: #6b6d75;  --t-c-example-bg: #e7e9eb;
+  --t-c-note: #e6c700;     --t-c-note-bg: #ffffcc;
+}
+
+[data-md-color-scheme="slate"] {
+  --t-bar: #111214;
+  --t-bar-fg: #f1f1f1;
+  --t-bar-hover: #000000;
+  --t-bar-active-bg: #3a3b40;
+  --t-bar-active-fg: #ffffff;
+  --t-side-bg: #232428;
+  --t-side-hover: #2e3034;
+  --t-side-active: #3a3b40;
+  --t-side-fg: #ececec;
+  --t-frame: #26272b;
+  --t-rule: rgba(255, 255, 255, 0.1);
+  --t-inline-code: #ff8095;
+  --t-inline-code-bg: #2a2b2f;
+  --t-btn2-border: #9a9ca3;
+  --t-btn2-hover: #2e3034;
+
+  --t-c-warning: #f44336;  --t-c-warning-bg: rgba(244, 67, 54, 0.13);
+  --t-c-info: #9a9ca3;     --t-c-info-bg: rgba(255, 255, 255, 0.05);
+  --t-c-tip: #ff9800;      --t-c-tip-bg: rgba(255, 152, 0, 0.12);
+  --t-c-success: #04aa6d;  --t-c-success-bg: rgba(4, 170, 109, 0.13);
+  --t-c-example: #8b8d93;  --t-c-example-bg: rgba(255, 255, 255, 0.07);
+  --t-c-note: #e6c700;     --t-c-note-bg: rgba(255, 235, 59, 0.1);
+}
+
+/* Header: white in light mode, near-black in dark mode. */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #f1f1f1;
+  --md-primary-fg-color--dark: #e7e9eb;
+  --md-primary-bg-color: #1a1a1a;
+  --md-primary-bg-color--light: rgba(0, 0, 0, 0.6);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--t-green-text);
+  --md-accent-fg-color--transparent: rgba(4, 170, 109, 0.1);
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="custom"] {
+  --md-default-fg-color: #1a1a1a;
+  --md-default-fg-color--light: rgba(0, 0, 0, 0.62);
+  --md-default-fg-color--lighter: rgba(0, 0, 0, 0.32);
+  --md-default-fg-color--lightest: rgba(0, 0, 0, 0.07);
+  --md-default-bg-color: #ffffff;
+  --md-typeset-color: #1a1a1a;
+  --md-typeset-a-color: var(--t-green-text);
+  --md-typeset-table-color: #cccccc;
+  --md-typeset-table-color--light: #f1f1f1;
+
+  --md-code-bg-color: #ffffff;
+  --md-code-fg-color: #000000;
+  --md-code-hl-color: #ffeb3b;
+  --md-code-hl-color--light: rgba(255, 235, 59, 0.3);
+  --md-code-hl-keyword-color: #0000cd;
+  --md-code-hl-string-color: #a52a2a;
+  --md-code-hl-name-color: #000000;
+  --md-code-hl-function-color: #000000;
+  --md-code-hl-number-color: #c0143c;
+  --md-code-hl-constant-color: #0000cd;
+  --md-code-hl-special-color: #a52a2a;
+  --md-code-hl-operator-color: #000000;
+  --md-code-hl-punctuation-color: #000000;
+  --md-code-hl-comment-color: #008000;
+  --md-code-hl-generic-color: #555555;
+  --md-code-hl-variable-color: #000000;
+
+  --md-footer-bg-color: #2a2b2f;
+  --md-footer-bg-color--dark: #1f2023;
+  --md-footer-fg-color: #ffffff;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #232428;
+  --md-primary-fg-color--light: #2c2d31;
+  --md-primary-fg-color--dark: #18191b;
+  --md-primary-bg-color: #f1f1f1;
+  --md-primary-bg-color--light: rgba(241, 241, 241, 0.7);
+  --md-default-fg-color: rgba(236, 236, 236, 0.92);
+  --md-default-fg-color--light: rgba(236, 236, 236, 0.64);
+  --md-default-fg-color--lighter: rgba(236, 236, 236, 0.32);
+  --md-default-fg-color--lightest: rgba(236, 236, 236, 0.1);
+  --md-default-bg-color: #1b1c1f;
+  --md-default-bg-color--light: rgba(27, 28, 31, 0.54);
+  --md-default-bg-color--lighter: rgba(27, 28, 31, 0.26);
+  --md-default-bg-color--lightest: rgba(27, 28, 31, 0.07);
+  --md-typeset-color: var(--md-default-fg-color);
+  --md-typeset-a-color: var(--t-green);
+  --md-typeset-table-color: rgba(255, 255, 255, 0.12);
+  --md-typeset-table-color--light: rgba(255, 255, 255, 0.04);
+
+  --md-code-bg-color: #141517;
+  --md-code-fg-color: #e8e8e8;
+  --md-code-hl-keyword-color: #7ab8ff;
+  --md-code-hl-string-color: #f0a07a;
+  --md-code-hl-name-color: var(--md-code-fg-color);
+  --md-code-hl-function-color: var(--md-code-fg-color);
+  --md-code-hl-number-color: #ff8095;
+  --md-code-hl-constant-color: #7ab8ff;
+  --md-code-hl-special-color: #f0a07a;
+  --md-code-hl-operator-color: #d0d0d0;
+  --md-code-hl-punctuation-color: #d0d0d0;
+  --md-code-hl-comment-color: #6fbf73;
+  --md-code-hl-generic-color: #b0b0b0;
+  --md-code-hl-variable-color: var(--md-code-fg-color);
+
+  --md-footer-bg-color: #111214;
+  --md-footer-bg-color--dark: #0b0c0d;
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--t-green);
+  --md-accent-fg-color--transparent: rgba(4, 170, 109, 0.12);
+  --md-accent-bg-color: #0b0c0d;
+}
+
+/* Header and its search box. */
+.md-header {
+  border-bottom: 1px solid var(--t-rule);
+}
+
+.md-header__title {
+  font-weight: 600;
+}
+
+.md-header .md-search__button {
+  color: var(--md-default-fg-color--light);
+  background-color: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.4rem;
+}
+
+.md-header .md-search__button:hover {
+  border-color: var(--md-default-fg-color--light);
+}
+
+.md-progress {
+  background-color: var(--t-green);
+}
+
+/* Dark strip of section tabs; the active one is a light "tab". */
+.md-tabs {
+  color: var(--t-bar-fg);
+  background-color: var(--t-bar);
+}
+
+.md-tabs__list {
+  margin-left: 0;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding: 0;
+}
+
+.md-tabs__link {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.7rem;
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: var(--t-bar-fg);
+  background-color: var(--t-bar-hover);
+}
+
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__item--active .md-tabs__link:hover {
+  color: var(--t-bar-active-fg);
+  background-color: var(--t-bar-active-bg);
+}
+
+/* Full-width layout: the sidebar sits flush left, text keeps a readable
+ * measure. */
+.md-grid {
+  max-width: none;
+}
+
+.md-content__inner {
+  max-width: 46rem;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main__inner {
+    margin-top: 0;
+  }
+
+  /* The grey column is painted on <main> so it runs the full page height,
+   * not just the height of the nav list. 12.1rem is the sidebar width. */
+  .md-main {
+    background-image: linear-gradient(to right, var(--t-side-bg) 12.1rem, transparent 12.1rem);
+  }
+
+  .md-sidebar--primary {
+    padding: 0.6rem 0 1.2rem;
+  }
+
+  .md-nav--primary .md-nav__title,
+  .md-nav--primary .md-nav__list,
+  .md-nav--primary .md-nav__container,
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    background: var(--t-side-bg);
+    box-shadow: none;
+  }
+
+  /* Section index rows (e.g. "Capstone") are labels with a link inside. */
+  .md-nav--primary .md-nav__container > .md-nav__link {
+    margin: 0;
+    padding: 0;
+  }
+
+  .md-nav--primary .md-nav__container > .md-nav__link--active {
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--md-typeset-a-color);
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    margin: 0;
+  }
+
+  .md-content__inner {
+    padding-top: 1.2rem;
+  }
+
+  .md-nav--primary .md-nav__item {
+    padding: 0;
+  }
+
+  .md-nav--primary .md-nav__link {
+    margin: 0;
+    padding: 0.2rem 0.8rem;
+    color: var(--t-side-fg);
+    font-size: 0.68rem;
+  }
+
+  .md-nav--primary .md-nav .md-nav .md-nav__link {
+    padding-left: 1.6rem;
+  }
+
+  .md-nav--primary .md-nav__link:hover,
+  .md-nav--primary .md-nav__link:focus-visible {
+    color: var(--t-side-fg);
+    background-color: var(--t-side-hover);
+  }
+
+  .md-nav--primary .md-nav__link--active,
+  .md-nav--primary .md-nav__link--active:hover {
+    color: var(--t-side-fg);
+    font-weight: 600;
+    background-color: var(--t-side-active);
+    box-shadow: inset 0.2rem 0 0 var(--t-green);
+  }
+
+  .md-nav--primary .md-nav__item--section > .md-nav__link {
+    margin-top: 0.4rem;
+    color: var(--md-default-fg-color--light);
+    font-size: 0.66rem;
+    font-weight: 600;
+  }
+
+  .md-nav--primary .md-nav__item--section > .md-nav__link:hover {
+    background-color: transparent;
+  }
+}
+
+/* Typography: large, plain headings; a rule above each section. */
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.md-typeset h1 {
+  margin: 0 0 0.6em;
+  color: var(--md-default-fg-color);
+  font-size: 2.1em;
+}
+
+.md-typeset h2 {
+  margin-top: 1.6em;
+  padding-top: 0.9em;
+  font-size: 1.55em;
+  border-top: 1px solid var(--t-rule);
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+/* Inline code: red on light grey. */
+.md-typeset :not(pre) > code {
+  color: var(--t-inline-code);
+  background-color: var(--t-inline-code-bg);
+}
+
+.md-typeset a > code {
+  color: inherit;
+}
+
+/* Code blocks: a grey "example" frame around white code with a green edge. */
+.md-typeset .highlight {
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  background-color: var(--t-frame);
+}
+
+.md-typeset .highlight pre > code {
+  border-left: 0.2rem solid var(--t-green);
+  border-radius: 0;
+}
+
+.md-typeset .highlight > .filename {
+  padding: 0 0 0.4rem;
+  background-color: transparent;
+  font-weight: 600;
+}
+
+/* C++ / Go tabs: the frame wraps the whole tab set instead. */
+.md-typeset .tabbed-set {
+  padding: 0 0.6rem 0.6rem;
+  border-radius: 0.6rem;
+  background-color: var(--t-frame);
+}
+
+.md-typeset .tabbed-set .highlight {
+  padding: 0;
+  background-color: transparent;
+}
+
+.js .md-typeset .tabbed-labels::before {
+  background: var(--t-green);
+}
+
+.md-typeset .tabbed-labels > label {
+  color: var(--md-default-fg-color--light);
+  font-weight: 600;
+}
+
+.md-typeset .tabbed-labels > label:hover {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .tabbed-set > input:checked + label,
+.md-typeset .tabbed-set > input:first-child:checked ~ .tabbed-labels > :first-child,
+.md-typeset .tabbed-set > input:nth-child(2):checked ~ .tabbed-labels > :nth-child(2),
+.md-typeset .tabbed-set > input:nth-child(3):checked ~ .tabbed-labels > :nth-child(3),
+.md-typeset .tabbed-set > input:nth-child(4):checked ~ .tabbed-labels > :nth-child(4) {
+  color: var(--md-default-fg-color);
+}
+
+/* Callouts: flat tinted panels with a thick left border. */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 0;
+  border-left: 0.2rem solid;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.74rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-weight: 600;
+}
+
+.md-typeset .admonition.warning, .md-typeset details.warning { border-color: var(--t-c-warning); background-color: var(--t-c-warning-bg); }
+.md-typeset .admonition.info, .md-typeset details.info { border-color: var(--t-c-info); background-color: var(--t-c-info-bg); }
+.md-typeset .admonition.tip, .md-typeset details.tip { border-color: var(--t-c-tip); background-color: var(--t-c-tip-bg); }
+.md-typeset .admonition.success, .md-typeset details.success { border-color: var(--t-c-success); background-color: var(--t-c-success-bg); }
+.md-typeset .admonition.example, .md-typeset details.example { border-color: var(--t-c-example); background-color: var(--t-c-example-bg); }
+.md-typeset .admonition.note, .md-typeset details.note { border-color: var(--t-c-note); background-color: var(--t-c-note-bg); }
+
+.md-typeset .warning > .admonition-title, .md-typeset .warning > summary,
+.md-typeset .info > .admonition-title, .md-typeset .info > summary,
+.md-typeset .tip > .admonition-title, .md-typeset .tip > summary,
+.md-typeset .success > .admonition-title, .md-typeset .success > summary,
+.md-typeset .example > .admonition-title, .md-typeset .example > summary,
+.md-typeset .note > .admonition-title, .md-typeset .note > summary {
+  background-color: transparent;
+}
+
+.md-typeset .warning > .admonition-title::before, .md-typeset .warning > summary::before { background-color: var(--t-c-warning); }
+.md-typeset .info > .admonition-title::before, .md-typeset .info > summary::before { background-color: var(--t-c-info); }
+.md-typeset .tip > .admonition-title::before, .md-typeset .tip > summary::before { background-color: var(--t-c-tip); }
+.md-typeset .success > .admonition-title::before, .md-typeset .success > summary::before { background-color: var(--t-c-success); }
+.md-typeset .example > .admonition-title::before, .md-typeset .example > summary::before { background-color: var(--t-c-example); }
+.md-typeset .note > .admonition-title::before, .md-typeset .note > summary::before { background-color: var(--t-c-note); }
+
+.md-typeset .warning > summary::after { color: var(--t-c-warning); }
+.md-typeset .info > summary::after { color: var(--t-c-info); }
+.md-typeset .tip > summary::after { color: var(--t-c-tip); }
+.md-typeset .success > summary::after { color: var(--t-c-success); }
+.md-typeset .example > summary::after { color: var(--t-c-example); }
+.md-typeset .note > summary::after { color: var(--t-c-note); }
+
+/* Buttons: green primary, outlined secondary. */
+.md-typeset .md-button {
+  padding: 0.4rem 1.2rem;
+  border-radius: 0.4rem;
+  font-weight: 600;
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  color: #ffffff;
+  border-color: var(--t-green-text);
+  background-color: var(--t-green-text);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  border-color: var(--t-green-dark);
+  background-color: var(--t-green-dark);
+}
+
+.md-typeset .md-button:not(.md-button--primary) {
+  color: var(--md-default-fg-color);
+  border-color: var(--t-btn2-border);
+}
+
+.md-typeset .md-button:not(.md-button--primary):hover,
+.md-typeset .md-button:not(.md-button--primary):focus {
+  color: var(--md-default-fg-color);
+  border-color: var(--t-btn2-border);
+  background-color: var(--t-btn2-hover);
+}
+
+/* ❮ Previous / Next ❯ at the top and bottom of every page. */
+.md-typeset .pager {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--t-rule);
+}
+
+.md-typeset .pager--bottom {
+  margin: 2rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--t-rule);
+  border-bottom: 0;
+}
+
+.md-typeset .pager__btn {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--t-btn2-border);
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.md-typeset .pager__btn:hover,
+.md-typeset .pager__btn:focus {
+  color: var(--md-default-fg-color);
+  background-color: var(--t-btn2-hover);
+}
+
+.md-typeset .pager__btn--next {
+  margin-left: auto;
+  color: #ffffff;
+  border-color: var(--t-green-text);
+  background-color: var(--t-green-text);
+}
+
+.md-typeset .pager__btn--next:hover,
+.md-typeset .pager__btn--next:focus {
+  color: #ffffff;
+  border-color: var(--t-green-dark);
+  background-color: var(--t-green-dark);
+}
+
+/* Tables: bordered, header row tinted, zebra rows. */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--md-typeset-table-color);
+  border-radius: 0;
+  font-size: 0.72rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--t-frame);
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--md-typeset-table-color--light);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  box-shadow: none;
+}
+
